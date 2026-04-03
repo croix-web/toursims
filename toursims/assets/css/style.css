@@ -1,0 +1,298 @@
+/* Global Styles */
+:root {
+    --primary-color: #2c3e50;
+    --secondary-color: #e74c3c;
+    --accent-color: #3498db;
+    --text-color: #333;
+    --light-bg: #f4f7f6;
+    --white: #ffffff;
+    --card-bg: #f8f9fb; /* light gray for cards */
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--light-bg);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* Navbar */
+.navbar {
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--shadow);
+}
+
+/* Make navbar fixed to top and keep it above content */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--white);
+    text-decoration: none;
+}
+
+/* Logo inside navbar */
+.navbar-brand img.logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+    object-fit: cover;
+    vertical-align: middle;
+    margin-right: 0.6rem;
+}
+
+.navbar-brand .brand-text {
+    vertical-align: middle;
+}
+
+.navbar-nav {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar-nav a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.navbar-nav a:hover {
+    color: var(--secondary-color);
+}
+
+/* Container */
+.container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+/* Ensure main content is not hidden under the fixed navbar */
+.main-content {
+    padding-top: 80px; /* space for .navbar height */
+}
+
+/* Cards */
+.card {
+    background: #d3d3d3 !important;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+.card-header {
+    border-bottom: 1px solid #eee;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+/* Validation & Alerts */
+.alert {
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 4px;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* Forms */
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    text-align: center;
+    text-decoration: none;
+    transition: background 0.3s;
+}
+
+.btn-primary {
+    background-color: var(--accent-color);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background-color: #2980b9;
+}
+
+.btn-secondary {
+    background-color: #95a5a6;
+    color: var(--white);
+}
+
+.btn-danger {
+    background-color: var(--secondary-color);
+    color: var(--white);
+}
+
+/* Footer */
+.footer {
+    background-color: var(--primary-color);
+    color: var(--white);
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: auto;
+}
+
+/* Dashboard layout */
+.dashboard {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.sidebar {
+    background: #d3d3d3 !important;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    padding: 1rem;
+    height: fit-content;
+}
+
+/* Keep sidebar visible while scrolling so 'My Account' stays in view */
+.sidebar {
+    position: sticky;
+    top: 100px; /* space for fixed navbar */
+    align-self: start;
+}
+
+.sidebar .brand {
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.sidebar nav a {
+    display: block;
+    padding: 0.6rem 0.5rem;
+    color: var(--text-color);
+    text-decoration: none;
+    border-radius: 6px;
+    margin-bottom: 0.35rem;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: rgba(52,152,219,0.08);
+    color: var(--accent-color);
+}
+
+.dashboard-main {
+    min-height: 60vh;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.card.stat {
+    text-align: center;
+    padding: 1.25rem;
+}
+
+.card.stat .stat-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-top: 0.5rem;
+    color: var(--accent-color);
+}
+
+/* Responsive adjustments */
+@media (max-width: 800px) {
+    .dashboard { grid-template-columns: 1fr; }
+    .navbar { padding: 0.75rem 1rem; }
+    .main-content { padding-top: 70px; }
+    /* Disable sticky sidebar on small screens */
+    .sidebar { position: static; top: auto; }
+}
+
+/* Print styles: hide navigation and controls, optimize table */
+@media print {
+    html, body {
+        background: #fff;
+        color: #000;
+    }
+    .navbar, .footer, .btn, form, .navbar-nav, .topbar, .sidebar nav a {
+        display: none !important;
+    }
+    .main-content {
+        padding-top: 0 !important;
+        margin: 0;
+    }
+    .card {
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        margin: 0 0 0.5rem 0 !important;
+        background: #fff !important;
+    }
+    table { page-break-inside: avoid; border-collapse: collapse; }
+    table thead { background: #eee; }
+    table th, table td { border: 1px solid #ddd; padding: 6px; }
+    @page { margin: 10mm; }
+}
+
